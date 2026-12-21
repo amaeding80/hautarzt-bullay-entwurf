@@ -1,7 +1,7 @@
-// meine Etiketten zeigen: ?vorschlag=1
+// Etiketten zeigen: ?vorschlag=1
 if (location.search.indexOf('vorschlag=1') > -1) document.body.className = ''
 
-// Vorschau: Links ohne Ziel (vor Livegang raus)
+// Vorschau-Hinweis für Links ohne Ziel
 var texte = {
   impressum: 'Nur Vorschau: Hier käme das Impressum der Praxis.',
   datenschutz: 'Nur Vorschau: Hier käme die Datenschutzerklärung.',
@@ -28,7 +28,7 @@ liste.onscroll = function () {
   wisch.textContent = liste.scrollLeft + liste.clientWidth >= liste.scrollWidth - 5 ? '← Zurück' : 'Wischen →'
 }
 
-// Online-Termin Vorschau: Schritte laufen allein durch, dann von vorn
+// Online-Termin Vorschau: Schritte laufen allein, dann von vorn
 var demo = document.getElementById('termin-demo'), lauf
 function zeige(n) {
   var s = demo.querySelectorAll('.schritt'), punkte = demo.querySelectorAll('.schritte span')
@@ -41,7 +41,7 @@ function zeige(n) {
   var klick = s[n].querySelector('[data-klick]')
   if (klick) lauf = setTimeout(function () { klick.classList.add('gewaehlt') }, 1200)
   s[n].querySelectorAll('.antwort').forEach(function (a, k) { setTimeout(function () { a.classList.add('da') }, 900 + k * 900) })
-  // Fragebogen: Ja/Nein wird nacheinander angetippt
+  // Fragebogen: Ja und Nein nacheinander antippen
   s[n].querySelectorAll('.tipp').forEach(function (t, k) { setTimeout(function () { t.classList.add('gewaehlt') }, 1000 + k * 1100) })
   lauf = setTimeout(function () { zeige((n + 1) % s.length) }, n == 2 ? 6000 : 3200)
 }
@@ -51,7 +51,7 @@ document.querySelectorAll('.online').forEach(function (b) {
 document.getElementById('zu').onclick = function () { demo.close() }
 demo.onclose = function () { clearTimeout(lauf) }
 
-// Fotos: kein Rechtsklick, kein Ziehen, auch Hintergrundbilder
+// Fotos sperren: kein Rechtsklick, kein Ziehen
 function istBild(el) {
   if (!(el instanceof Element)) return false
   if (el.closest('img, picture')) return true
@@ -71,7 +71,7 @@ document.addEventListener('contextmenu', bildSperren)
 document.addEventListener('dragstart', bildSperren)
 document.querySelectorAll('img, picture').forEach(function (i) { i.setAttribute('draggable', 'false') })
 
-// feste Knöpfe: ab "Damit können Sie zu mir kommen", unten beim Kontakt wieder weg
+// feste Knöpfe: ab den Leistungen, beim Kontakt wieder weg
 var feste = document.getElementById('feste'), ab = false, bis = false
 function knopf() {
   var da = ab && !bis
