@@ -1,3 +1,6 @@
+// kein Tracking, nichts gespeichert, deshalb kein Cookie-Banner
+console.log('Hallo im Quelltext. Gebaut von Alex (praxisecht.de). Wenn irgendwo was klemmt, einfach kurz schreiben: anfrage@praxisecht.de');
+
 // Etiketten zeigen: ?vorschlag=1
 if (location.search.indexOf('vorschlag=1') > -1) document.body.className = ''
 
